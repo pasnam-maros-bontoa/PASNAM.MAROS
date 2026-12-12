@@ -20,8 +20,8 @@ const izinkanUpload = true;
 /* SERVER DATA (Supabase). Isi dua baris ini supaya data absensi & kas tersimpan di server
    dan sama di semua perangkat. Cara mendapatkannya: lihat file PANDUAN-HOSTING.txt.
    Kalau dikosongkan, data hanya disimpan di browser masing-masing (mode lama). */
-const supabaseUrl = "";   // contoh: "https://abcdxyz.supabase.co"
-const supabaseKey = "";   // "anon public key" dari Supabase (aman dipublikasikan)
+const supabaseUrl = "https://padpgjgxchsjyjtqkudi.supabase.co";   // contoh: "https://abcdxyz.supabase.co"
+const supabaseKey = "sb_publishable_EJPFA_jLqeL_8IMV7kOVJw_zhfr-rRS";   // "anon public key" dari Supabase (aman dipublikasikan)
 
 /* Akun di bawah HANYA dipakai kalau Supabase di atas dikosongkan. Kalau Supabase aktif, login pakai akun yang dibuat di Supabase. */
 const akunPengurus = { username: "pasnam", password: "pasnamjaya" };
