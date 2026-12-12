@@ -1,0 +1,173 @@
+/* =====================================================
+   FILE INI = TAMPILAN (warna, font, ukuran, jarak)
+   Warna utama ada di bagian ":root" paling atas.
+   Ganti kode warnanya (#xxxxxx) untuk mengubah tema.
+   ===================================================== */
+:root{--ink:#050C26;--navy:#0A1A4A;--royal:#1F3FE0;--gold:#E8B923;--gold-soft:#F3D56B;--paper:#F6F2E7;--mist:#AAB6DB;--red:#C8102E;
+--serif:"Cormorant Garamond",Georgia,serif;--sans:"Manrope",system-ui,sans-serif;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--paper);font:400 16px/1.7 var(--sans);overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(60% 50% at 50% 0%,rgba(31,63,224,.35),transparent 70%),radial-gradient(40% 30% at 90% 100%,rgba(232,185,35,.08),transparent 70%)}
+main,header,footer,section{position:relative;z-index:1}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- Menu atas ---------- */
+nav{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px clamp(14px,5vw,64px);background:rgba(5,12,38,.78);backdrop-filter:blur(12px);border-bottom:1px solid rgba(232,185,35,.18)}
+nav .brand{font:600 20px var(--serif);letter-spacing:.04em;display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+nav .brand img{height:34px;width:auto}
+nav .links{display:flex;gap:22px;font-size:14px;overflow-x:auto;scrollbar-width:none}
+nav .links a{text-decoration:none;color:var(--mist);white-space:nowrap}
+nav .links a:hover{color:var(--gold-soft)}
+
+/* ---------- Bagian atas (hero) ---------- */
+.hero{min-height:calc(100svh - 64px);display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:40px;padding:48px clamp(18px,6vw,96px)}
+.hero h1{font:500 clamp(48px,8.4vw,116px)/.95 var(--serif);margin:0 0 24px;letter-spacing:-.01em}
+.hero h1 i{font-weight:400;color:var(--gold-soft)}
+.hero p{max-width:46ch;color:var(--mist);font-size:17px;margin:0 0 32px}
+.btn{display:inline-block;padding:13px 28px;border-radius:999px;background:var(--gold);color:var(--ink);font-weight:600;text-decoration:none;transition:background .2s,transform .2s}
+.btn:hover{background:var(--gold-soft);transform:translateY(-2px)}
+.btn.ghost{background:none;color:var(--paper);border:1px solid rgba(246,242,231,.35);margin-left:10px}
+.btn.ghost:hover{background:rgba(246,242,231,.08)}
+.hero .lahir{margin:40px 0 0;max-width:none;padding-left:16px;border-left:2px solid var(--gold);color:var(--paper)}
+.lahir b{display:block;font:600 24px var(--serif);letter-spacing:.02em}
+.lahir>span{color:var(--mist);font-size:14px}
+.logo-wrap{position:relative;display:grid;place-items:center}
+.logo-wrap::before{content:"";position:absolute;width:78%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(232,185,35,.28),transparent 68%);filter:blur(30px)}
+.logo-wrap img{position:relative;width:min(380px,76%);height:auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.55));animation:rise 1.4s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(30px) scale(.94)}to{opacity:1;transform:none}}
+
+/* ---------- Strip film ---------- */
+.strip{overflow:hidden;border-block:1px solid rgba(232,185,35,.2);background:#030818;padding:22px 0;position:relative}
+.strip::before,.strip::after{content:"";position:absolute;left:0;right:0;height:8px;background:repeating-linear-gradient(90deg,#1a2350 0 14px,transparent 14px 30px)}
+.strip::before{top:6px}.strip::after{bottom:6px}
+.track{display:flex;gap:14px;width:max-content;animation:roll 60s linear infinite}
+.frame{width:210px;height:140px;border-radius:4px;flex:none;background:linear-gradient(135deg,var(--c1),var(--c2));opacity:.88;display:grid;place-items:center;font:italic 22px var(--serif);color:rgba(246,242,231,.7);overflow:hidden}
+.frame img{width:100%;height:100%;object-fit:cover}
+@keyframes roll{to{transform:translateX(-50%)}}
+
+/* ---------- Umum ---------- */
+section{padding:clamp(64px,10vw,120px) clamp(18px,6vw,96px)}
+h2{font:500 clamp(36px,5vw,64px)/1.05 var(--serif);margin:0 0 14px}
+.lead{color:var(--mist);max-width:52ch;margin:0 0 36px}
+
+/* ---------- Daftar lomba (bisa digeser) ---------- */
+.rail-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.arrows{display:flex;gap:10px;margin-bottom:36px;flex:none}
+.arrows button{width:46px;height:46px;border-radius:50%;background:none;border:1px solid rgba(232,185,35,.5);color:var(--gold-soft);font:600 22px var(--sans);cursor:pointer;transition:.2s}
+.arrows button:hover{background:var(--gold);color:var(--ink)}
+.rail{display:flex;gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 2px 26px;scrollbar-width:thin;scrollbar-color:var(--gold) transparent;cursor:grab}
+.rail.drag{cursor:grabbing;scroll-snap-type:none}
+.ev{flex:0 0 min(320px,80vw);scroll-snap-align:start;display:block;text-decoration:none;border:1px solid rgba(232,185,35,.3);padding:10px;background:rgba(10,26,74,.45);transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .2s;-webkit-user-drag:none;user-select:none}
+.ev:hover,.ev:focus-visible{transform:translateY(-8px);border-color:var(--gold)}
+.ev h3{font:600 30px/1.05 var(--serif);margin:16px 6px 4px;letter-spacing:.02em}
+.ev p{margin:0 6px;color:var(--mist);font-size:14px}
+.ev .go{display:flex;justify-content:space-between;margin:14px 6px 6px;font-size:14px;color:var(--gold-soft);font-weight:600}
+
+/* ---------- Foto polaroid ---------- */
+.ph{width:100%;background:linear-gradient(150deg,var(--c1),var(--c2));display:grid;place-items:center;color:rgba(246,242,231,.8);font:italic 20px var(--serif);overflow:hidden;text-align:center}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;-webkit-user-drag:none}
+.ph.real{display:block}.ph.real img{height:auto;object-fit:initial}
+.wall{columns:3 260px;column-gap:34px}
+.pol{break-inside:avoid;margin:0 0 38px;padding:12px 12px 30px;background:var(--paper);color:#1a1f33;border-radius:3px;box-shadow:0 18px 36px rgba(0,0,0,.45);position:relative;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.pol:nth-child(3n+1){transform:rotate(-1.8deg)}.pol:nth-child(3n+2){transform:rotate(1.2deg)}.pol:nth-child(3n){transform:rotate(-.6deg)}
+.pol:hover,.pol:focus-within{transform:rotate(0) translateY(-8px) scale(1.02)}
+.kosong{color:var(--mist);font-size:14px;margin:0 0 28px}
+
+/* ---------- Ketua Paskibra ---------- */
+.ketua{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:44px 28px}
+.kt{text-align:center}
+.arch{aspect-ratio:4/5;border-radius:999px 999px 8px 8px;border:2px solid var(--gold);padding:6px;background:rgba(10,26,74,.5)}
+.arch img,.arch .sil{width:100%;height:100%;border-radius:999px 999px 4px 4px;display:block}
+.arch img{object-fit:cover}
+.arch .sil{background:linear-gradient(160deg,#1a2f8f,#0A1A4A);display:grid;place-items:end center;color:rgba(170,182,219,.45);overflow:hidden}
+.arch .sil svg{width:74%;height:auto}
+.kt small{display:block;margin-top:16px;color:var(--gold-soft);font-size:14px;font-weight:600}
+.kt h3{font:600 26px/1.15 var(--serif);margin:2px 0 2px}
+.kt p{margin:0;color:var(--mist);font-size:14px}
+.kt .now{display:inline-block;margin-top:8px;padding:2px 12px;border-radius:999px;background:var(--gold);color:var(--ink);font-size:12px;font-weight:600}
+
+/* ---------- Motto ---------- */
+.motto{background:linear-gradient(180deg,transparent,rgba(10,26,74,.75) 25%,rgba(10,26,74,.75) 75%,transparent);text-align:center;padding-block:clamp(90px,14vw,170px)}
+.st{margin:0 auto 76px;max-width:900px;position:relative;isolation:isolate;transition:opacity 1s,transform 1s}
+.st.hid{opacity:0;transform:translateY(26px)}
+.st p{margin:0;font:500 clamp(20px,2.8vw,34px)/1.45 var(--serif);letter-spacing:.07em}
+.st.judul p{font-size:clamp(40px,7.4vw,98px);line-height:1.02;color:var(--gold-soft);letter-spacing:.03em}
+.st.akhir{margin-bottom:0;padding:50px 0}
+.st.akhir::before{content:"1";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:-1;font:600 clamp(280px,44vw,560px)/1 var(--serif);color:transparent;-webkit-text-stroke:1px rgba(232,185,35,.3)}
+.st.akhir p:last-child{margin-top:14px;color:var(--gold-soft);font-weight:600}
+
+/* ---------- Halaman lomba ---------- */
+.lhead{padding-bottom:30px}
+.back{display:inline-block;margin-bottom:34px;padding:9px 20px;border:1px solid rgba(170,182,219,.35);border-radius:999px;text-decoration:none;font-size:14px;color:var(--paper)}
+.back:hover{border-color:var(--gold);color:var(--gold-soft)}
+.lhead h1{font:500 clamp(44px,8vw,104px)/.98 var(--serif);margin:0 0 14px;letter-spacing:.01em}
+.meta{color:var(--gold-soft);font-weight:600;margin:0 0 14px}
+.lhead .lead{margin-bottom:0}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding-top:0}
+.pager a{display:block;padding:22px 24px;border:1px solid rgba(232,185,35,.3);text-decoration:none;background:rgba(10,26,74,.45);transition:.2s}
+.pager a:hover{border-color:var(--gold);transform:translateY(-4px)}
+.pager small{display:block;color:var(--mist);font-size:13px}
+.pager b{font:600 26px var(--serif)}
+.pager a.next{text-align:right}
+
+/* ---------- Penutup ---------- */
+footer{text-align:center;padding:64px 20px 56px;border-top:1px solid rgba(232,185,35,.2);color:var(--mist)}
+footer img{height:84px;width:auto;margin-bottom:14px}
+footer p{margin:4px 0}
+footer .q{font:italic 400 26px var(--serif);color:var(--paper)}
+
+/* ---------- Foto besar (lightbox) ---------- */
+dialog{border:0;padding:0;background:none;max-width:min(92vw,900px);width:100%;color:var(--paper)}
+dialog::backdrop{background:rgba(3,8,24,.92);backdrop-filter:blur(6px)}
+.lb{background:var(--paper);color:#1a1f33;padding:16px 16px 18px;border-radius:4px;animation:rise .45s both;text-align:center}
+.lb .ph{max-height:72vh}
+.lb .ph.real{background:none}
+.lb .ph.real img{max-height:72vh;width:auto;max-width:100%;margin:auto}
+.lb small{display:block;margin-top:10px;color:#5b6283}
+.x{position:fixed;top:calc(16px + env(safe-area-inset-top,0px));right:18px;background:var(--gold);color:var(--ink);border:0;border-radius:999px;padding:10px 20px;font:600 14px var(--sans);cursor:pointer}
+.nv{position:fixed;top:50%;transform:translateY(-50%);background:var(--gold);color:var(--ink);border:0;width:46px;height:46px;border-radius:50%;font:600 22px var(--sans);cursor:pointer}
+.nv.p{left:14px}.nv.n{right:14px}
+
+@media(max-width:820px){
+ .hero{grid-template-columns:1fr}.logo-wrap{order:-1}
+ .btn.ghost{margin:10px 0 0}
+ nav .brand span{display:none}
+ .nv{top:auto;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:none}
+ .arrows{display:none}
+ .pager{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* ---------- Upload foto ---------- */
+[hidden]{display:none!important}
+.buka{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer}
+.hapus{position:absolute;top:18px;right:18px;background:rgba(5,12,38,.88);color:var(--paper);border:0;border-radius:999px;padding:6px 14px;font:600 12px var(--sans);cursor:pointer;opacity:0;transition:opacity .2s}
+.pol:hover .hapus,.hapus:focus-visible{opacity:1}
+@media(hover:none){.hapus{opacity:1}}
+.aksi{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;margin-bottom:40px}
+.btn.kecil{padding:11px 24px;border:0;cursor:pointer;font:600 15px var(--sans)}
+.btn.kecil:disabled{opacity:.6;cursor:wait}
+.catatan{color:var(--mist);font-size:13px;max-width:46ch;line-height:1.5}
+.kosongbox{border:1px dashed rgba(232,185,35,.4);padding:44px 24px;text-align:center;color:var(--mist);margin-bottom:28px}
+.kt .aksi-kt{display:flex;justify-content:center;gap:8px;margin-top:12px}
+.kt .aksi-kt button{background:none;border:1px solid rgba(170,182,219,.4);color:var(--paper);border-radius:999px;padding:5px 14px;font:500 12px var(--sans);cursor:pointer}
+.kt .aksi-kt button:hover{border-color:var(--gold);color:var(--gold-soft)}
+
+
+/* ---------- Beranda gabungan: statistik, portal pengurus ---------- */
+.hero{min-height:calc(86svh - 64px)}
+.navbtn{flex:none;padding:8px 18px;border-radius:999px;background:var(--gold);color:var(--ink);font-size:13px;font-weight:700;text-decoration:none}
+.navbtn:hover{background:var(--gold-soft)}
+.kicker{margin:0 0 10px;color:var(--gold);font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;padding:0 clamp(18px,6vw,96px);margin-top:-10px}
+.stat>div{padding:22px 20px;background:rgba(10,26,74,.55);border:1px solid rgba(232,185,35,.22);text-align:center}
+.stat b{display:block;font:600 clamp(30px,4vw,44px)/1.1 var(--serif);color:var(--gold-soft)}
+.stat span{color:var(--mist);font-size:13px}
+.fitur{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;margin:0 0 36px}
+.fitur>div{padding:26px 24px;border:1px solid rgba(232,185,35,.3);background:rgba(10,26,74,.45);border-top:3px solid var(--gold)}
+.fitur b{font:600 28px var(--serif)}.fitur p{margin:8px 0 0;color:var(--mist);font-size:14px}
+footer a{color:var(--gold-soft)}
+@media(max-width:820px){.navbtn{padding:7px 14px;font-size:12px}nav .links{display:none}}

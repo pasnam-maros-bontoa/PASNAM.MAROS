@@ -1,0 +1,33 @@
+AGAR ABSENSI & KAS TERSIMPAN DI SERVER (SAMA DI SEMUA PERANGKAT)
+================================================================
+
+A. BUAT DATABASE (gratis, sekali saja)
+ 1. Buka supabase.com, daftar, klik "New project". Beri nama (mis. paskibra), buat password database, pilih region Singapore.
+ 2. Setelah proyek siap, buka menu "SQL Editor" > "New query". Buka file SETUP-DATABASE.sql, tempel isinya, klik Run.
+ 3. Buat akun pengurus: menu "Authentication" > "Users" > "Add user" > "Create new user".
+    Isi email + password, centang "Auto Confirm User". Ulangi untuk tiap pengurus (boleh berbagi satu akun).
+ 4. Menu "Authentication" > "Sign In / Providers" > "Email": matikan "Allow new users to sign up"
+    (supaya orang lain tidak bisa mendaftar sendiri).
+ 5. Menu "Project Settings" > "API". Salin:
+      - Project URL
+      - anon public key
+ 6. Buka js/data.js, isi:
+      const supabaseUrl = "Project URL tadi";
+      const supabaseKey = "anon public key tadi";
+
+B. HOSTING
+ Upload seluruh folder ini ke Netlify / Vercel / GitHub Pages / Cloudflare Pages (semua gratis).
+ Cara termudah: netlify.com > Add new site > Deploy manually > seret folder ini.
+
+C. PAKAI
+ Pengurus buka absensi.html, masuk dengan email + password dari langkah A3.
+ Setiap klik langsung tersimpan di server. Dari HP/laptop mana pun, data sama.
+ Setahun kemudian, tombol "Unduh Excel" dan tab "Rekap" tetap memuat seluruh riwayat.
+
+CATATAN
+ - Daftar anggota awal ada di js/data.js. Nama baru lewat form "Tambah" di halaman sudah ikut tersimpan di server.
+ - Urutan nama di js/data.js jangan diubah (riwayat mengikuti nomor urut). Nama baru tambahkan di AKHIR.
+ - Anon key memang aman dipublikasikan. Yang melindungi data adalah aturan (RLS) di SETUP-DATABASE.sql.
+ - Cadangan: tombol "Cadangkan data" di halaman, atau Supabase > Database > Backups.
+ - Free plan Supabase mem-pause proyek yang tidak dipakai 1 minggu. Buka aplikasinya sesekali, atau
+   upgrade bila ingin aman. Data tidak hilang, hanya perlu di-"Restore" dari dashboard.

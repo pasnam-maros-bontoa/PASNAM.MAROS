@@ -1,0 +1,3 @@
+Taruh semua foto (lomba, kenangan, foto ketua) di folder ini.
+Lalu tulis nama filenya di js/data.js, contoh:  "foto/selaras-1.jpg"
+Tips: kecilkan ukuran foto (sekitar 1 MB per foto) supaya website cepat dibuka.

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portal Pengurus · Paskibra SMA Negeri 6 Maros</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/absensi.css">
+</head>
+<body>
+<nav><a class="brand" href="index.html"><img src="gambar/logo.png" alt=""><span>Portal Pengurus</span></a>
+<div class="links"><a href="index.html">Kembali ke beranda</a><a href="#" id="keluar" hidden>Keluar</a></div></nav>
+
+<!-- ===== MASUK ===== -->
+<main class="gerbang" id="gerbang" hidden>
+<form id="fLogin" autocomplete="off"><img src="gambar/logo.png" alt="">
+<h1>Masuk pengurus</h1><p class="lead">Halaman ini khusus pengurus Paskibra.</p>
+<label for="user">Email / Username</label><input id="user" type="text" autocapitalize="none" autocorrect="off" required>
+<label for="pass">Password</label><input id="pass" type="password" required>
+<label class="lihat"><input type="checkbox" id="lihat"> Tampilkan password</label>
+<p class="salah" id="salah" hidden>Username atau password salah.</p>
+<button class="btn kecil" type="submit">Masuk</button></form>
+</main>
+
+<!-- ===== PORTAL ===== -->
+<main class="abs" id="app" hidden>
+<header class="abs-head"><div><p class="kicker">Portal pengurus</p><h1>Absensi &amp; Kas</h1></div>
+<div class="alat"><span class="chip" id="simpan">Siap</span><button class="btn kecil" id="bExcel">Unduh Excel</button></div></header>
+
+<div class="kontrol"><div class="tabs" id="mode"><button data-m="absen">Absensi</button><button data-m="kas">Uang kas</button><button data-m="rekap">Rekap</button></div><div class="ctl" id="ctl"></div></div>
+<section class="ring" id="ring"></section>
+<section id="isi"></section>
+<p class="info">Absensi dan kas dicatat setiap hari Sabtu. Kalau satu Sabtu tidak ada latihan, cukup tidak diisi. Setiap klik langsung tersimpan otomatis, dan klik tombol yang sama sekali lagi untuk membatalkan. Total kas ada di bagian bawah dan di file Excel.<br>Data tersimpan di server dan sama di semua perangkat. <button class="link" id="bCadang">Cadangkan data</button> · <button class="link" id="bPulih">Pulihkan data</button> (cadangan opsional).<input type="file" id="fPulih" accept=".json" hidden></p>
+</main>
+
+<script src="js/data.js"></script>
+<script src="js/xlsx.full.min.js"></script>
+<script src="js/absensi.js"></script>
+</body>
+</html>

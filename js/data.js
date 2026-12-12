@@ -1,0 +1,122 @@
+/* =====================================================
+   FILE INI = TEMPAT MENGGANTI ISI WEBSITE
+   Semua yang perlu kamu ubah ada di sini.
+   Tidak perlu menyentuh file lain.
+   Aturan: tulis di antara tanda kutip "...", dan beri koma (,) di antara item.
+   ===================================================== */
+
+
+/* ---------- 0. TOMBOL UPLOAD FOTO ----------
+   true  = muncul tombol "Tambah foto" (foto dipilih dari HP/laptop, disimpan di browser yang dipakai)
+   false = tombol upload disembunyikan (cocok kalau website sudah dipublikasikan untuk umum) */
+const izinkanUpload = true;
+
+
+/* ---------- 0b. PORTAL PENGURUS (absensi.html) ----------
+   akunPengurus   : username & password untuk masuk portal. Ganti di sini kapan saja.
+   uangKasPerMinggu : nominal kas per anggota per minggu (rupiah).
+   anggota        : daftar nama tiap angkatan. Nama BARU tambahkan di AKHIR daftar
+                    (jangan mengubah urutan, karena riwayat absen mengikuti urutan). */
+/* SERVER DATA (Supabase). Isi dua baris ini supaya data absensi & kas tersimpan di server
+   dan sama di semua perangkat. Cara mendapatkannya: lihat file PANDUAN-HOSTING.txt.
+   Kalau dikosongkan, data hanya disimpan di browser masing-masing (mode lama). */
+const supabaseUrl = "";   // contoh: "https://abcdxyz.supabase.co"
+const supabaseKey = "";   // "anon public key" dari Supabase (aman dipublikasikan)
+
+/* Akun di bawah HANYA dipakai kalau Supabase di atas dikosongkan. Kalau Supabase aktif, login pakai akun yang dibuat di Supabase. */
+const akunPengurus = { username: "pasnam", password: "pasnamjaya" };
+const uangKasPerMinggu = 5000;
+const anggota = {
+  "13": ["MULIATI","RINI ASTRIANI","WARDA","FIRDAUS","RASYID ABDUL FATTAH","MUH RIFKI","WAHYU ALAMSYAH ZULFAKAR","MUH RISAL APRILLA","JUMAING","NUR WANA","RAHMAWATI PUTRY","A AMIRA FAIZAH IMRAN","YUSNIATI","ANITA","KIRANA AL QUR'ANI","NURUL HUDAYANI RAHMATULLAH"],
+  "14": ["SALSABILLAH","ISMAUL HUSNA","ZAHRA RAMADANI","NUR ALFI PADILAH","NUR RIZKA RAMADHANI","NUR SAKINA","PURWANTI","PUSPITA","MAYA SARI","WILDA M","SUNARTI","ABDUL HAYYIB","INDRA SAPUTRA S","NUR ALAMSYAH","FAJAR"],
+  "15": ["AQIKAH ADELIA B","SATRIANA","A. HANISAH","MUFTI KHATUR RESKI","SAYYIDAH KHADIJAH","ANISA PAKANAN","FIRA RAMADHANI","PUTRI ANNISA SAKILA","MUH. ADE FARHAN","NUR FADILAH","SRI ASMIRA RAMADHANI","SATRIANI","JUMRIANI","MUH KHAIRUL AZHAR","TSABITA FITRAH MAULINA B","MUH ARHAM","SALMAH","AQILAH ARMAYANTI","MUH FADHIL BURJA","M FARHAN DWIPAYANA KHUSRY","MUH MALIKUL IKHZAN HUAIDIT","YUSRIL IQZAL","HIJRIANA","SARAH ANDRIANI","ST. AISYAH NURHIDAYA","SINAR ADELIA","IFTINAH FAFIFAH BILQIS","MUH AQIL RAMADHAN","NASRUL","DAVIUL MUSLIMIN"]
+};
+
+
+/* ---------- 1. TANGGAL BERDIRI ----------
+   Dipakai untuk tulisan "Berdiri ..." dan hitungan umur Paskibra. */
+const berdiri = { tahun: 2012, bulan: 10, hari: 9 };   // 9 Oktober 2012
+
+
+/* ---------- 2. DAFTAR LOMBA ----------
+   Satu blok { ... } = satu lomba. Klik lomba di website = pindah ke halaman lomba itu.
+   - id      : nama singkat untuk link (huruf kecil dan tanda minus saja, tidak boleh sama)
+   - nama    : nama lomba yang tampil
+   - tempat  : lokasi lomba
+   - tanggal : tanggal / tahun lomba
+   - cerita  : cerita singkat tentang lomba
+   - foto    : foto yang ikut tersimpan permanen di website. Cukup tulis nama file-nya.
+               Contoh: foto: ["foto/selaras-1.jpg", "foto/selaras-2.jpg"]
+               Boleh dikosongkan [] kalau fotonya mau di-upload lewat tombol "Tambah foto"
+               di halaman lomba itu.
+   Foto pertama otomatis jadi sampul kartu lomba.
+   MENAMBAH lomba: salin satu blok { ... } lalu beri koma di antara blok. */
+const lomba = [
+  {
+    id: "selaras-chapter-i",
+    nama: "SELARAS CHAPTER I",
+    tempat: "Lokasi lomba",
+    tanggal: "2025",
+    cerita: "Cerita singkat tentang lomba ini.",
+    foto: []
+  },
+  {
+    id: "PIALA PANGLLIMA TNI",
+    nama: "PIALA PANGLLIMA TNI",
+    tempat: "Sarang Petarung Jala Durga Jaya",
+    tanggal: "2026",
+    cerita: "Memperoleh Juara Umum 1 dan Mendapatkan Danton Terbaik",
+    foto: []
+  },
+  {
+    id: "",
+    nama: "",
+    tempat: "",
+    tanggal: "",
+    cerita: "",
+    foto: []
+  }
+];
+
+
+/* ---------- 3. FOTO KENANGAN BEBAS ----------
+   Foto apa saja, tidak perlu judul atau keterangan. Cukup tulis nama file-nya.
+   Contoh: ["foto/latihan-1.jpg", "foto/tawa.jpg", "foto/upacara.jpg"]
+   Boleh dikosongkan [] kalau mau upload lewat tombol "Tambah foto". */
+const fotoBebas = [];
+
+
+/* ---------- 4. KETUA PASKIBRA (Angkatan I sampai XV) ----------
+   Urutkan dari angkatan pertama sampai sekarang. Ketua paling akhir otomatis diberi tanda "Ketua sekarang".
+   - angkatan : contoh "Angkatan I"  (jangan diubah-ubah kalau foto sudah di-upload, karena dipakai sebagai penanda)
+   - nama     : nama ketua
+   - masa     : masa jabatan, contoh "2012–2013"
+   - foto     : foto permanen, contoh "foto/ketua-1.jpg" (boleh "" kalau fotonya mau di-upload lewat tombol di kartu) */
+const ketua = [
+  { angkatan: "Angkatan I", nama: "Yanti", masa: "2012–2013", foto: "" },
+  { angkatan: "Angkatan II", nama: "Sayyed Muh Arya Salvalera", masa: "2013–2014", foto: "" },
+  { angkatan: "Angkatan III", nama: "Sayyed Abdul Karim", masa: "2014–2015", foto: "" },
+  { angkatan: "Angkatan IV", nama: "Muh. Rizal Muchtar", masa: "2015–2016", foto: "" },
+  { angkatan: "Angkatan V", nama: "Saenal Hamidin", masa: "2016–2017", foto: "" },
+  { angkatan: "Angkatan VI", nama: "Nurdyna Rianti", masa: "2017–2018", foto: "" },
+  { angkatan: "Angkatan VII", nama: "Fajrul Islam Anwar, S.pd.", masa: "2018–2019", foto: "" },
+  { angkatan: "Angkatan VIII", nama: "Putri Amelya Syarifuddin, S.pd.", masa: "2019–2020", foto: "" },
+  { angkatan: "Angkatan IX", nama: "Hasriandi", masa: "2020–2021", foto: "" },
+  { angkatan: "Angkatan X", nama: "Haikal", masa: "2021–2022", foto: "" },
+  { angkatan: "Angkatan XI", nama: "Warda Yusria Rahma", masa: "2022–2023", foto: "" },
+  { angkatan: "Angkatan XII", nama: "Adriansyah Akbar", masa: "2023–2024", foto: "" },
+  { angkatan: "Angkatan XIII", nama: "Muliati", masa: "2024–2025", foto: "" },
+  { angkatan: "Angkatan XIV", nama: "Indra Saputra S", masa: "2025–2026", foto: "" }
+];
+
+
+/* ---------- 5. MOTTO ----------
+   Tiap kelompok [ ... ] muncul sebagai satu bait. Kelompok pertama tampil paling besar,
+   kelompok terakhir tampil dengan angka "1" besar di belakangnya. */
+const motto = [
+  ["MOTTO PASKIBRA"],
+  ["DISIPLIN ADALAH NAFASKU", "TIDAK ADA PASUKAN YANG TERLATIH", "HANYA PASUKAN YANG TERUS BERLATIH"],
+  ["PASKIBRA TIDAK TAKUT SALAH", "PASKIBRA TIDAK TAKUT KALAH", "PASKIBRA TIDAK TAKUT JATUH", "PASKIBRA TIDAK TAKUT MATI"],
+  ["TAKUT MATI JANGAN HIDUP", "TAKUT HIDUP MATI SEKALIAN"],
+  ["KALAU ADA 1000 KAMI ADA 1", "JIKA ADA 100 KAMI TETAP 1", "JIKA ADA 10 KAMI YAKIN TETAP 1", "JIKA ADA 1 ITULAH KAMI PASKIBRA", "PASNAM JAYA JAYA JAYA"]
+];

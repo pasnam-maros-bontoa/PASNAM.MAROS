@@ -1,0 +1,49 @@
+CARA MENGGANTI ISI WEBSITE
+==========================
+Buka folder ini di VS Code. Untuk melihat hasilnya, klik dua kali index.html
+(atau klik kanan index.html di VS Code lalu "Open with Live Server" kalau sudah pasang ekstensi Live Server).
+
+A. CARA UPLOAD FOTO (paling mudah, tanpa coding)
+------------------------------------------------
+1. Buka website, klik lomba yang diinginkan (misalnya SELARAS CHAPTER I).
+2. Di halaman lomba, klik "Tambah foto ke lomba ini", pilih satu atau banyak foto.
+3. Selesai. Untuk menghapus, arahkan kursor ke foto lalu klik "Hapus".
+Foto kenangan bebas: klik "Tambah foto" di bagian Foto kenangan di beranda.
+Foto ketua: klik "Tambah foto" / "Ganti foto" di bawah kartu ketua.
+
+PENTING: foto yang di-upload lewat tombol TERSIMPAN DI BROWSER YANG DIPAKAI SAJA
+(misalnya Chrome di laptop kamu). Tidak ikut ke ZIP, tidak muncul di HP atau
+komputer orang lain, dan hilang kalau data browser dibersihkan. Gunakan Chrome
+atau Edge supaya semua halaman berbagi penyimpanan yang sama.
+
+B. CARA FOTO TETAP ADA UNTUK SEMUA ORANG (permanen)
+---------------------------------------------------
+1. Taruh file foto di folder foto/
+2. Tulis nama filenya di js/data.js, contoh:  foto: ["foto/selaras-1.jpg"]
+3. Kalau website sudah dipasang online (Netlify, GitHub Pages, Vercel),
+   set  izinkanUpload = false  di js/data.js supaya tombol upload disembunyikan.
+
+C. YANG DIEDIT DI js/data.js
+----------------------------
+Tanggal berdiri | daftar lomba | foto bebas | ketua Angkatan I-XV | motto | tombol upload
+
+Mau ganti apa?                                Buka file apa?
+--------------------------------------------  ----------------------
+Nama lomba, tempat, tanggal, cerita           js/data.js (bagian 2)
+Nama & masa jabatan ketua                     js/data.js (bagian 4)
+Motto                                         js/data.js (bagian 5)
+Judul besar & kalimat pembuka                 index.html (bagian HERO)
+Warna, font, ukuran                           css/style.css (bagian :root)
+Logo                                          gambar/logo.png (ganti file, nama sama)
+
+Struktur folder:
+  index.html     -> halaman beranda
+  lomba.html     -> halaman satu lomba
+  css/style.css  -> tampilan
+  js/data.js     -> ISI website (paling sering diedit)
+  js/umum.js, js/beranda.js, js/lomba.js -> mesin (tidak perlu diubah)
+  gambar/        -> logo
+  foto/          -> foto permanen
+
+
+D. PORTAL PENGURUS: lihat CARA-EDIT-ABSENSI.txt

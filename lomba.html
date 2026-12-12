@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lomba · Memories Paskibra</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600&display=swap">
+<!-- Tampilan (warna, font) ada di css/style.css -->
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav><a class="brand" href="index.html"><img src="gambar/logo.png" alt=""><span>Memories</span></a>
+<div class="links"><a href="index.html">Beranda</a><a href="index.html#pengurus">Pengurus</a><a href="index.html#lomba">Memories</a><a href="index.html#ketua">Ketua</a><a href="index.html#motto">Motto</a></div></nav>
+
+<main id="isi">
+<section class="lhead">
+<a class="back" href="index.html#lomba">Kembali ke daftar lomba</a>
+<h1 id="nama"></h1>
+<p class="meta" id="meta"></p>
+<p class="lead" id="cerita"></p>
+</section>
+<section style="padding-top:30px">
+<div class="aksi" id="aksi" hidden><button class="btn kecil" id="btnTambah">Tambah foto ke lomba ini</button><input type="file" id="fTambah" accept="image/*" multiple hidden><span class="catatan">Pilih satu atau banyak foto sekaligus. Foto tersimpan di browser ini.</span></div>
+<div class="kosongbox" id="kosong" hidden>Belum ada foto untuk lomba ini.</div>
+<div class="wall" id="wall"></div>
+</section>
+<section class="pager" id="pager"></section>
+</main>
+
+<footer>
+<img src="gambar/logo.png" alt="">
+<p>Paskibra SMA Negeri 6 Maros, Bontoa</p>
+<p>Berdiri sejak <span class="js-berdiri"></span></p>
+</footer>
+
+<dialog id="dlg"><button class="x" id="close">Tutup</button><button class="nv p" id="prev" aria-label="Foto sebelumnya">&lsaquo;</button><button class="nv n" id="next" aria-label="Foto berikutnya">&rsaquo;</button><div class="lb" id="lb"></div></dialog>
+
+<script src="js/data.js"></script>
+<script src="js/umum.js"></script>
+<script src="js/lomba.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+PORTAL PENGURUS (absensi.html)
+==============================
+Masuk lewat tombol "Portal Pengurus" di beranda. Akun ada di js/data.js (akunPengurus).
+Absensi dan uang kas dicatat hanya hari Sabtu (ganti Sabtu dengan tombol panah). Kalau satu Sabtu
+tidak ada latihan, cukup tidak diisi. Semua angkatan satu halaman, dipisah judul tiap angkatan.
+Absensi: Hadir / Izin (keterangan wajib diketik) / Tidak hadir. Klik tombol yang sama lagi = batal.
+Uang kas: Rp5.000 per Sabtu (ubah di js/data.js: uangKasPerMinggu). Klik lagi = batal.
+Total kas muncul di bagian bawah halaman setelah ada yang membayar.
+Excel: tombol "Unduh Excel" (lembar Absensi dan Kas, lengkap dengan total).
+Data tersimpan di browser yang dipakai. Pindah HP/laptop: Cadangkan data lalu Pulihkan data (di bawah halaman).
+Nama anggota baru: tambahkan di AKHIR daftar di js/data.js, atau lewat form "Tambah" di halaman.
