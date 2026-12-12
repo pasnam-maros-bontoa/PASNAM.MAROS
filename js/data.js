@@ -55,48 +55,48 @@ const lomba = [
   {
     id: "selaras-chapter-i",
     nama: "SELARAS CHAPTER I",
-    tempat: "",
+    tempat: "-",
     tanggal: "2025",
     cerita: "Mendapatkan Juara Umum 1 dan Mendapatkan Piala Bergilir",
     foto: []
   },
   {
-    id: "PIALA PANGLLIMA TNI",
-    nama: "PIALA PANGLLIMA TNI",
+    id: "piala-panglima-tni",
+    nama: "PIALA PANGLIMA TNI",
     tempat: "Sarang Petarung Jala Durga Jaya",
     tanggal: "2026",
     cerita: "Memperoleh Juara Umum 1 dan Mendapatkan Danton Terbaik",
     foto: []
   },
   {
-    id: "GLKK",
+    id: "glkk-2025",
     nama: "GLKK",
-    tempat: "",
+    tempat: "-",
     tanggal: "2025",
     cerita: "Mendapatkan Juara 2",
     foto: []
   },
   {
-    id: "GLKK",
+    id: "glkk-2026",
     nama: "GLKK",
-    tempat: "",
+    tempat: "-",
     tanggal: "2026",
     cerita: "Mendapatkan Juara 3",
     foto: []
   },
   {
-    id: "LGJI",
+    id: "lgji",
     nama: "LGJI",
-    tempat: "",
-    tanggal: "",
-    cerita: "",
+    tempat: "-",
+    tanggal: "-",
+    cerita: "Cerita lomba ini belum diisi.",
     foto: []
   },
   {
-    id: "KIBAR",
+    id: "kibar",
     nama: "KIBAR",
-    tempat: "",
-    tanggal: "JUNI 2026",
+    tempat: "-",
+    tanggal: "Juni 2026",
     cerita: "Mendapatkan Juara 2",
     foto: []
   }
