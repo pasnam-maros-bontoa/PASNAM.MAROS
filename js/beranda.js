@@ -30,7 +30,7 @@ function gambar() {
   /* Ketua Paskibra */
   $("ketua-daftar").innerHTML = ketua.map((k, i) => {
     const g = "ketua:" + k.angkatan, up = (UP[g] || [])[0], src = up ? up.url : k.foto;
-    const aksi = bisaUpload() ? `<div class="aksi-kt"><button data-pilih="${esc(g)}">${src ? "Ganti foto" : "Tambah foto"}</button>${up ? `<button data-lepas="${esc(g)}">Hapus</button>` : ""}</div>` : "";
+    const aksi = bisaUpload() && pengurus() ? `<div class="aksi-kt"><button data-pilih="${esc(g)}">${src ? "Ganti foto" : "Tambah foto"}</button>${up ? `<button data-lepas="${esc(g)}">Hapus</button>` : ""}</div>` : "";
     return `<article class="kt"><div class="arch">${src ? `<img src="${esc(src)}" alt="Foto ${esc(k.nama)}" loading="lazy">` : `<div class="sil">${siluet}</div>`}</div><small>${esc(k.angkatan)}</small><h3>${esc(k.nama)}</h3><p>${esc(k.masa)}</p>${i == ketua.length - 1 ? '<span class="now">Ketua sekarang</span>' : ""}${aksi}</article>`;
   }).join("");
 }
@@ -48,7 +48,7 @@ $("ketua-daftar").addEventListener("click", async e => {
 });
 $("fKetua").onchange = async e => {
   const fs = [...e.target.files]; e.target.value = ""; if (!fs.length || !ketuaAktif) return;
-  try { await simpanFoto([fs[0]], ketuaAktif, true); } catch (x) { alert("Foto gagal disimpan di browser ini."); }
+  try { await simpanFoto([fs[0]], ketuaAktif, true); } catch (x) { alert("Foto gagal dikirim. Coba lagi."); }
   muat();
 };
 
