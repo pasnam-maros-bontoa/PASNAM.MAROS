@@ -75,7 +75,7 @@ const lomba = [
     tanggal: "2025",
     cerita: "Mendapatkan Juara 2",
     foto: []
-  }
+  },
   {
     id: "GLKK",
     nama: "GLKK",
@@ -83,7 +83,7 @@ const lomba = [
     tanggal: "2026",
     cerita: "Mendapatkan Juara 3",
     foto: []
-  }
+  },
   {
     id: "LGJI",
     nama: "LGJI",
@@ -91,7 +91,7 @@ const lomba = [
     tanggal: "",
     cerita: "",
     foto: []
-  }
+  },
   {
     id: "KIBAR",
     nama: "KIBAR",
@@ -99,7 +99,7 @@ const lomba = [
     tanggal: "JUNI 2026",
     cerita: "Mendapatkan Juara 2",
     foto: []
-  }
+  },
 ];
 
 
