@@ -93,20 +93,20 @@ const fotoBebas = [];
    - masa     : masa jabatan, contoh "2012–2013"
    - foto     : foto permanen, contoh "foto/ketua-1.jpg" (boleh "" kalau fotonya mau di-upload lewat tombol di kartu) */
 const ketua = [
-  { angkatan: "Angkatan I", nama: "Yanti", masa: "2012–2013", foto: "" },
-  { angkatan: "Angkatan II", nama: "Sayyed Muh Arya Salvalera", masa: "2013–2014", foto: "" },
-  { angkatan: "Angkatan III", nama: "Sayyed Abdul Karim", masa: "2014–2015", foto: "" },
-  { angkatan: "Angkatan IV", nama: "Muh. Rizal Muchtar", masa: "2015–2016", foto: "" },
-  { angkatan: "Angkatan V", nama: "Saenal Hamidin", masa: "2016–2017", foto: "" },
-  { angkatan: "Angkatan VI", nama: "Nurdyna Rianti", masa: "2017–2018", foto: "" },
-  { angkatan: "Angkatan VII", nama: "Fajrul Islam Anwar, S.pd.", masa: "2018–2019", foto: "" },
-  { angkatan: "Angkatan VIII", nama: "Putri Amelya Syarifuddin, S.pd.", masa: "2019–2020", foto: "" },
-  { angkatan: "Angkatan IX", nama: "Hasriandi", masa: "2020–2021", foto: "" },
-  { angkatan: "Angkatan X", nama: "Haikal", masa: "2021–2022", foto: "" },
-  { angkatan: "Angkatan XI", nama: "Warda Yusria Rahma", masa: "2022–2023", foto: "" },
-  { angkatan: "Angkatan XII", nama: "Adriansyah Akbar", masa: "2023–2024", foto: "" },
-  { angkatan: "Angkatan XIII", nama: "Muliati", masa: "2024–2025", foto: "" },
-  { angkatan: "Angkatan XIV", nama: "Indra Saputra S", masa: "2025–2026", foto: "" }
+  { angkatan: "Angkatan I", nama: "Yanti", masa: "2012–2013", foto: "fotoketua-1.jpeg" },
+  { angkatan: "Angkatan II", nama: "Sayyed Muh Arya Salvalera", masa: "2013–2014", foto: "fotoketua-2.jpeg" },
+  { angkatan: "Angkatan III", nama: "Sayyed Abdul Karim", masa: "2014–2015", foto: "fotoketua-3.jpeg" },
+  { angkatan: "Angkatan IV", nama: "Muh. Rizal Muchtar", masa: "2015–2016", foto: "fotoketua-4.jpeg" },
+  { angkatan: "Angkatan V", nama: "Saenal Hamidin", masa: "2016–2017", foto: "fotoketua-5.jpeg" },
+  { angkatan: "Angkatan VI", nama: "Nurdyna Rianti", masa: "2017–2018", foto: "fotoketua-6.jpeg" },
+  { angkatan: "Angkatan VII", nama: "Fajrul Islam Anwar, S.pd.", masa: "2018–2019", foto: "fotoketua-7.jpeg" },
+  { angkatan: "Angkatan VIII", nama: "Putri Amelya Syarifuddin, S.pd.", masa: "2019–2020", foto: "fotoketua-8.jpeg" },
+  { angkatan: "Angkatan IX", nama: "Hasriandi", masa: "2020–2021", foto: "fotoketua-9.jpeg" },
+  { angkatan: "Angkatan X", nama: "Haikal", masa: "2021–2022", foto: "fotoketua-10.jpeg" },
+  { angkatan: "Angkatan XI", nama: "Warda Yusria Rahma", masa: "2022–2023", foto: "fotoketua-11.jpeg" },
+  { angkatan: "Angkatan XII", nama: "Adriansyah Akbar", masa: "2023–2024", foto: "fotoketua-12.jpeg" },
+  { angkatan: "Angkatan XIII", nama: "Muliati", masa: "2024–2025", foto: "fotoketua-13.jpeg" },
+  { angkatan: "Angkatan XIV", nama: "Indra Saputra S", masa: "2025–2026", foto: "fotoketua-14.jpeg" }
 ];
 
 
