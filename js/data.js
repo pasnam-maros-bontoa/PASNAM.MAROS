@@ -13,15 +13,13 @@ const izinkanUpload = true;
 
 
 /* ---------- 0b. PORTAL PENGURUS (absensi.html) ----------
-   akunPengurus   : username & password untuk masuk portal. Ganti di sini kapan saja.
    uangKasPerMinggu : nominal kas per anggota per minggu (rupiah).
    anggota        : daftar nama tiap angkatan. Nama BARU tambahkan di AKHIR daftar
                     (jangan mengubah urutan, karena riwayat absen mengikuti urutan). */
-/* SERVER DATA (Supabase). Isi dua baris ini supaya data absensi & kas tersimpan di server
-   dan sama di semua perangkat. Cara mendapatkannya: lihat file PANDUAN-HOSTING.txt.
-   Kalau dikosongkan, data hanya disimpan di browser masing-masing (mode lama). */
-const supabaseUrl = "https://padpgjgxchsjyjtqkudi.supabase.co";   // contoh: "https://abcdxyz.supabase.co"
-const supabaseKey = "sb_publishable_EJPFA_jLqeL_8IMV7kOVJw_zhfr-rRS";   // "anon public key" dari Supabase (aman dipublikasikan)
+/* SERVER DATA (Supabase). Dua baris ini membuat data absensi & kas tersimpan di server
+   dan sama di semua perangkat. */
+const supabaseUrl = "https://padpgjgxchsjyjtqkudi.supabase.co";
+const supabaseKey = "sb_publishable_EJPFA_jLqeL_8IMV7kOVJw_zhfr-rRS";
 
 /* Akun di bawah HANYA dipakai kalau Supabase di atas dikosongkan. Kalau Supabase aktif, login pakai akun yang dibuat di Supabase. */
 const akunPengurus = { username: "pasnam", password: "pasnamjaya" };
@@ -46,10 +44,6 @@ const berdiri = { tahun: 2012, bulan: 10, hari: 9 };   // 9 Oktober 2012
    - tanggal : tanggal / tahun lomba
    - cerita  : cerita singkat tentang lomba
    - foto    : foto yang ikut tersimpan permanen di website. Cukup tulis nama file-nya.
-               Contoh: foto: ["foto/selaras-1.jpg", "foto/selaras-2.jpg"]
-               Boleh dikosongkan [] kalau fotonya mau di-upload lewat tombol "Tambah foto"
-               di halaman lomba itu.
-   Foto pertama otomatis jadi sampul kartu lomba.
    MENAMBAH lomba: salin satu blok { ... } lalu beri koma di antara blok. */
 const lomba = [
   {
