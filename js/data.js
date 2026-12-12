@@ -103,10 +103,10 @@ const ketua = [
   { angkatan: "Angkatan VIII", nama: "Putri Amelya Syarifuddin, S.pd.", masa: "2019–2020", foto: "fotoketua-8.jpeg" },
   { angkatan: "Angkatan IX", nama: "Hasriandi", masa: "2020–2021", foto: "fotoketua-9.jpeg" },
   { angkatan: "Angkatan X", nama: "Haikal", masa: "2021–2022", foto: "fotoketua-10.jpeg" },
-  { angkatan: "Angkatan XI", nama: "Warda Yusria Rahma", masa: "2022–2023", foto: "fotoketua-11.jpeg" },
-  { angkatan: "Angkatan XII", nama: "Adriansyah Akbar", masa: "2023–2024", foto: "fotoketua-12.jpeg" },
-  { angkatan: "Angkatan XIII", nama: "Muliati", masa: "2024–2025", foto: "fotoketua-13.jpeg" },
-  { angkatan: "Angkatan XIV", nama: "Indra Saputra S", masa: "2025–2026", foto: "fotoketua-14.jpeg" }
+  { angkatan: "Angkatan XI", nama: "Warda Yusria Rahma", masa: "2022–2024", foto: "fotoketua-11.jpeg" },
+  { angkatan: "Angkatan XII", nama: "Adriansyah Akbar", masa: "2024–2025", foto: "fotoketua-12.jpeg" },
+  { angkatan: "Angkatan XIII", nama: "Muliati", masa: "2025–2026", foto: "fotoketua-13.jpeg" },
+  { angkatan: "Angkatan XIV", nama: "Indra Saputra S", masa: "2026–2027", foto: "fotoketua-14.jpeg" }
 ];
 
 
