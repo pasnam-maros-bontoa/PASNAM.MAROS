@@ -99,7 +99,7 @@ const lomba = [
     tanggal: "JUNI 2026",
     cerita: "Mendapatkan Juara 2",
     foto: []
-  },
+  }
 ];
 
 
