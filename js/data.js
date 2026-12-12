@@ -55,9 +55,9 @@ const lomba = [
   {
     id: "selaras-chapter-i",
     nama: "SELARAS CHAPTER I",
-    tempat: "Lokasi lomba",
+    tempat: "",
     tanggal: "2025",
-    cerita: "Cerita singkat tentang lomba ini.",
+    cerita: "Mendapatkan Juara Umum 1 dan Mendapatkan Piala Bergilir",
     foto: []
   },
   {
@@ -69,11 +69,35 @@ const lomba = [
     foto: []
   },
   {
-    id: "",
-    nama: "",
+    id: "GLKK",
+    nama: "GLKK",
+    tempat: "",
+    tanggal: "2025",
+    cerita: "Mendapatkan Juara 2",
+    foto: []
+  }
+  {
+    id: "GLKK",
+    nama: "GLKK",
+    tempat: "",
+    tanggal: "2026",
+    cerita: "Mendapatkan Juara 3",
+    foto: []
+  }
+  {
+    id: "LGJI",
+    nama: "LGJI",
     tempat: "",
     tanggal: "",
     cerita: "",
+    foto: []
+  }
+  {
+    id: "KIBAR",
+    nama: "KIBAR",
+    tempat: "",
+    tanggal: "JUNI 2026",
+    cerita: "Mendapatkan Juara 2",
     foto: []
   }
 ];
