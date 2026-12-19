@@ -55,6 +55,14 @@ const lomba = [
     foto: []
   },
   {
+    id: "selaras-chapter-ii",
+    nama: "SELARAS CHAPTER II",
+    tempat: "-",
+    tanggal: "-",
+    cerita: "Back to back Piala Bergilir Kabupaten Maros dengan hasil yang sama: Juara 1 Umum, Juara 1 PBB, Juara 1 Variasi dan Formasi, dan Danton Terbaik.",
+    foto: []
+  },
+  {
     id: "piala-panglima-tni",
     nama: "PIALA PANGLIMA TNI",
     tempat: "Sarang Petarung Jala Durga Jaya",
